@@ -22,5 +22,10 @@ Mandatory:
 Optional:
 
 * `entry`: Which graph is going to be used for the first entry task on startup. Default value is `start`.
-* `globalNodeConfigurations`: Used to configure multiple nodes at once. Local node configuration has precedence over global node configuration.
+* `globalNodeConfigurations`: Used to configure multiple nodes at once. Local node configuration has precedence over global node configuration. Default is no global node configurations. See the [global node configuration section](#global-node-configuration).
 
+
+
+***
+
+### Global Node Configuration
