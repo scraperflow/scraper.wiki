@@ -1,9 +1,9 @@
 ### Getting Started 
 
-* [ScraperFlow](https://github.com/scraperflow/scraper/wiki)
-* [Quickstart](https://github.com/scraperflow/scraper/wiki/Quickstart)
-* [Examples](https://github.com/scraperflow/scraper/wiki/Examples)
-* [Features Walkthrough](https://github.com/scraperflow/scraper/wiki/Features-Walkthrough)
+* [ScraperFlow](https://wiki.scraper.server1.link)
+* [Quickstart](Quickstart)
+* [Examples](Examples)
+* [Features Walkthrough](Features-Walkthrough)
 
 
 
