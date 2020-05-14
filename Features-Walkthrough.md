@@ -86,6 +86,7 @@ The `next` target can be configured via the configuration keys `forward` and `go
 
 If the node implementation does not create other `dependent` arrows (i.e. modifying control flow), then not forwarding is the same as the flow terminating.
 
+```
 name: goto
 graphs:
   start:
