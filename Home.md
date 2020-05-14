@@ -44,6 +44,7 @@ Publications
 
 Talks
 =========================================
+* 04.02.2020 Progress Presentation, Kaiserslautern, TUK ([pdf](https://bin.scraper.server1.link/talks/20200204_kaiserslautern/slides.pdf))
 * 17.07.2019 Master's Defense, Kaiserslautern, Technische Universität Kaiserslautern ([pdf](https://bin.scraper.server1.link/talks/20190717_kaiserslautern/))
 * 14.05.2019 Kaiserslautern, Technische Universität Kaiserslautern
 * 11.12.2018 金沢 (Kanazawa, Japan) ([pdf](https://bin.scraper.server1.link/talks/20181211_kanazawa/))
