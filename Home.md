@@ -27,7 +27,7 @@ Links
 * [Scraper Git](https://git.scraper.server1.link)
 * [Scraper Node Documentation](https://docs.scraper.server1.link)
 * [Scraper Wiki](https://wiki.scraper.server1.link)
-* [Scraper Binaries](https://binaries.scraper.server1.link)
+* [Scraper Releases and Plugins](Releases-and-Plugins)
 * [Scraper Editor (prototype, deprecated)](https://editor.scraper.server1.link)
 
 
