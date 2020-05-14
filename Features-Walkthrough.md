@@ -99,7 +99,7 @@ graphs:
       log: "I'm the last node in the graph!"
   other:
     - type: EchoNode
-      log: "A short detour to another graph## "
+      log: "A short detour to another graph"
       goTo: start.anecho
     - type: EchoNode
       log: "I'm not reachable :("
