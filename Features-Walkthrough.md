@@ -144,6 +144,8 @@ graphs:
 
 ``` 
 
+Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode) and [PipeNode](https://scraper.server1.link/?q=docs#PipeNode).
+
 This example has no observable behavior.
 To inspect and use the contents of the flow map, templates can be used.
 
