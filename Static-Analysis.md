@@ -1,0 +1,1 @@
+What is currently implemented as static checks
