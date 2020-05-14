@@ -1,4 +1,4 @@
-### Taskflow Specification
+# Taskflow Specification
 
 A taskflow can be written in both JSON (file ending `.jf`) and YML (file ending `.yf`).
 
@@ -10,9 +10,15 @@ graphs:
   start:
     - type: EchoNode
       log: "Hello world!"
-
-
+    - type: EchoNode
+      log: "I accept the output of the previous node!"
+    - type: EchoNode
+      log: "I'm the last node in the graph!"
+  other:
+    - type: EchoNode
+      log: "I'm not reachable and not used :("
 ```
+
 Mandatory:
 
 * `name`: Identifier for the taskflow specification
@@ -24,18 +30,45 @@ Optional:
 * `entry`: Which graph is going to be used for the first entry task on startup. Default value is `start`.
 * `globalNodeConfigurations`: Used to configure multiple nodes at once. Local node configuration has precedence over global node configuration. Default is no global node configurations. See the [Global Node Configuration](#global-node-configuration) section.
 
+***
+
+# Flow Map
+
 
 ***
 
-### Node Configuration
+# Node Configuration
 
 Each node in a graph can be configured depending on its implementation.
 The documentation for each configuration of the core and dev Scraper nodes can be found [here](https://docs.scraper.server1.link). The documentation (for your own nodes) can be generated, for more information see the [Generating Node Documentation](Generating-Node-Documentation) section of the developer guide.
 
-Example: `EchoNode` creating a static output at key `obj`
+Example: `EchoNode` creating a static output at key `obj` and removing the key `input` ([EchoNode Documentation](https://scraper.server1.link/?q=docs)):
+
+```yml
+    - type: EchoNode
+      log: "Creating object and removing key input"
+      puts:
+        obj: 
+          id: 10
+          name: smith
+          age: 20
+        remove:
+          - input
+```
+
+The types of the node configuration has to match the types defined in the node implementation, which can be checked with the generated documentation:
+
+* `puts`: Map of String to anything
+* `remove`: List of Strings
+
+Failing to match the types will throw an exception on starting the taskflow.
+
+## Generic Node Configuration
+
+## Specific Node Configuration
 
 
 
 ***
 
-### Global Node Configuration
+# Global Node Configuration
