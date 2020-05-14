@@ -1,8 +1,8 @@
 Scraper - A Composable Workflow Framework
 =========================================
 
-![version](https://img.shields.io/badge/version-0.11.0-green.svg)
-![language](https://img.shields.io/badge/language-java12-blue.svg)
+![version](https://img.shields.io/badge/version-0.11.4-green.svg)
+![language](https://img.shields.io/badge/language-java13-blue.svg)
 ![build](https://img.shields.io/badge/build-gradle-yellowgreen.svg)
 
 [![pipeline status](https://git.server1.link/scraper/scraper/badges/master/pipeline.svg)](https://git.server1.link/scraper/scraper/commits/master)
