@@ -99,16 +99,13 @@ graphs:
       log: "I'm the last node in the graph!"
   other:
     - type: EchoNode
-      log: "I'm printing!"
-      goTo: anecho
-      # also possible
-      #goTo: start.anecho
-      #
-      
-      
+      log: "A short detour to another graph## "
+      goTo: start.anecho
     - type: EchoNode
       log: "I'm not reachable :("
 ```
+
+It is usually enough and recommended to only address up to graph labels and not address single nodes directly.
 
 ***
 
