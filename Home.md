@@ -1,4 +1,4 @@
-Scraper - A Composable Workflow Framework
+Scraper - A Composable Taskflow Framework
 =========================================
 
 ![version](https://img.shields.io/badge/version-0.11.4-green.svg)
