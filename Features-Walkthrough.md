@@ -44,6 +44,7 @@ Optional:
 # Node Configuration
 
 Each node in a graph can be configured depending on its implementation.
+A node is a key-value map in the specification.
 The documentation for each configuration of the core and dev Scraper nodes can be found [here](https://docs.scraper.server1.link). The documentation (for your own nodes) can be generated, for more information see the [Generating Node Documentation](Generating-Node-Documentation) section of the developer guide.
 
 Example: `EchoNode` creating a static output at key `obj` and removing the key `input` ([EchoNode Documentation](https://scraper.server1.link/?q=docs)):
@@ -67,14 +68,8 @@ The types of the node configuration has to match the types defined in the node i
 
 Failing to match the types will throw an exception on starting the taskflow.
 
-## Generic Node Configuration
-
-## Specific Node Configuration
-
-
-
-
-
+If a node is extending another node implementation, then it inherits the configuration of its parent.
+Generally, every node has a basic node configuration provided by [Node](https://scraper.server1.link/?q=docs#Node).
 
 
 ***
