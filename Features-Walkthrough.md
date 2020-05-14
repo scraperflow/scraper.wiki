@@ -7,7 +7,8 @@ A taskflow can be written in both JSON (file ending `.jf`) and YML (file ending 
 ```yml
 name: helloworld
 # entry: start
-# globalNodeConfigurations:
+# globalNodeConfigurations: {}
+# imports: {}
 graphs:
   start:
     - type: EchoNode
@@ -31,6 +32,7 @@ Optional:
 
 * `entry`: Which graph is going to be used for the first entry task on startup. Default value is `start`.
 * `globalNodeConfigurations`: Used to configure multiple nodes at once. Local node configuration has precedence over global node configuration. Default is no global node configurations. See the [Global Node Configuration](#global-node-configuration) section.
+* `imports`: Used to import other taskflows into this taskflow. See the [Importing Other Taskflows](#importing-other-taskflows) section.
 
 ***
 
@@ -97,3 +99,7 @@ Failing to match the types will throw an exception on starting the taskflow.
 ***
 
 # Global Node Configuration
+
+***
+
+# Importing Other Taskflows
