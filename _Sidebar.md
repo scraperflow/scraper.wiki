@@ -4,7 +4,7 @@
 * [Quickstart](Quickstart)
 * [Examples](Examples)
 * [Features Walkthrough](Features-Walkthrough)
-  * [Taskflow Specification](Features-Walkthrough#Taskflow-Specification)
+  * [Taskflow Specification](Features-Walkthrough#taskflow-specification)
 * [Releases & Plugins](Releases-and-Plugins)
 
 
