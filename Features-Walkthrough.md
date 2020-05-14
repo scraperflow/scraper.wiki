@@ -1,3 +1,5 @@
+To understand all features, please first familiarize yourself with the [Arrows and Nodes Model](Nodes-and-Arrows-Model) the framework is based on.
+
 # Taskflow Specification
 
 A taskflow can be written in both JSON (file ending `.jf`) and YML (file ending `.yf`).
@@ -32,15 +34,13 @@ Optional:
 
 ***
 
-# Nodes and Arrows
 
-Nodes in graphs canb e 
 
 
 
 ***
 
-# Flow Map
+# Flow Map and Flows
 
 
 ***
