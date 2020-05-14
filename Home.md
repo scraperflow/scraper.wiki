@@ -17,9 +17,9 @@ managing control flow of programs in an easy way (control flow graph).
 
 A recent Java version is recommended.
 
-For more information, visit the [quick start guide](user/quick start) if you want to use the framework or the [developer's quick start guide](developer/quick start) if you want to contribute to the project.
+For more information, visit the [quick start guide](Quickstart) if you want to use the framework or the [developer's quick start guide](Developer-Quick-Start) if you want to contribute to the project.
 
-There is also a quick [overview over existing features](features/overview).
+There is also a quick [overview over existing features](Features-Walkthrough).
 
 Links
 =========================================
