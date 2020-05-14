@@ -126,15 +126,22 @@ Flow maps are used to carry data around and for dynamic node configuration depen
 name: echotest
 graphs:
   start:
+    - type: PipeNode
+      pipeTargets: [ok, ok2]    
+    # continue with the pipe result
     - type: EchoNode
-      puts: # fills two keys in the initial flow map
+      log: "My flow map contains both ok and ok2!"
+
+  ok:
+    - type: EchoNode
+      puts: # fills key ok in the accepting flow map
         ok: hello
-        ok2: world
-    - type: EchoNode # incoming flow map has keys ok and ok2
-      remove: [ok2]  # remove key ok2
+
+  ok2:
     - type: EchoNode
-      puts:
-        ok: hello world # replace key ok with another value
+      puts: # fills key ok2 in the accepting flow map
+        ok2: hello
+
 ``` 
 
 This example has no observable behavior.
