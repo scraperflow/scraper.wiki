@@ -22,7 +22,15 @@ Mandatory:
 Optional:
 
 * `entry`: Which graph is going to be used for the first entry task on startup. Default value is `start`.
-* `globalNodeConfigurations`: Used to configure multiple nodes at once. Local node configuration has precedence over global node configuration. Default is no global node configurations. See the [global node configuration section](#global-node-configuration).
+* `globalNodeConfigurations`: Used to configure multiple nodes at once. Local node configuration has precedence over global node configuration. Default is no global node configurations. See the [Global Node Configuration](#global-node-configuration) section.
+
+
+***
+
+### Node Configuration
+
+Each node in a graph can be configured depending on its implementation.
+The documentation for each configuration of the core and dev Scraper nodes can be found [here](https://docs.scraper.server1.link). The documentation (for your own nodes) can be generated, for more information see the [Generate Node Documentation]() section of the developer guide.
 
 
 
