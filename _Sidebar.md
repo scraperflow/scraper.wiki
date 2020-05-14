@@ -4,7 +4,7 @@
 * [Quickstart](Quickstart)
 * [Examples](Examples)
 * [Features Walkthrough](Features-Walkthrough)
-
+* [Releases & Plugins](Releases-and-Plugins)
 
 
 
