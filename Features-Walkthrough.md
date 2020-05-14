@@ -123,8 +123,23 @@ This is usually marked in the generated control flow graph.
 Flow maps are used to carry data around and for dynamic node configuration dependent on the currently accessing flow map via templates.
 
 
-
+name: echotest
+graphs:
+  start:
+    - type: EchoNode
+      puts: # fills two keys in the initial flow map
+        ok: hello
+        ok2: world
+    - type: EchoNode # incoming flow map has keys ok and ok2
+      remove: [ok2]  # remove key ok2
+    - type: EchoNode
+      puts:
+        ok: hello world # replace key ok with another value
 ***
+
+This example has no observable behavior.
+To inspect and use the contents of the flow map, templates can be used.
+
 
 # Templates and Dynamic/Dependent Node Configuration
 
