@@ -38,7 +38,13 @@ Optional:
 
 # Nodes and Forward Contract
 
+Every node by default forwards to the `next` node using a `dependent` arrow.
+The `next` target can be configured via the configuration keys `forward` and `goTo` ([Node Documentation](https://scraper.server1.link/?q=docs#Node)) where `next` is defined as follows:
 
+1. If `forward` is `false`, then do not forward
+2. If `goTo` is not set, then forward to the following node in the graph (list) this node is in
+    * If this node is the last node in the graph, then do not forward
+3. If `goTo` is set, then resolve the address and forward to that target address (see [Address Schema](#address-schema))
 
 ***
 
