@@ -1,0 +1,1 @@
+Example on how to archive a website in a desired format
