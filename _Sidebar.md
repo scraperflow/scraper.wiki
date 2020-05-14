@@ -5,6 +5,7 @@
 * [Examples](Examples)
 * [Features Walkthrough](Features-Walkthrough)
   * [Taskflow Specification](Features-Walkthrough#taskflow-specification)
+  * [Global Node Configuration](Features-Walkthrough#global-node-configuration)
 * [Releases & Plugins](Releases-and-Plugins)
 
 
