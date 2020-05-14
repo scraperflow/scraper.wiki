@@ -15,7 +15,7 @@ the framework, and the actual nodes which can be composed to construct a workflo
 The main goal of this framework is to facilitate reuse of code (nodes) and help
 managing control flow of programs in an easy way (control flow graph).
 
-Java 12 is needed.
+A recent Java version is recommended.
 
 For more information, visit the [quick start guide](user/quick start) if you want to use the framework or the [developer's quick start guide](developer/quick start) if you want to contribute to the project.
 
