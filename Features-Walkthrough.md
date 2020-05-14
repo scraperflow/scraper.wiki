@@ -46,6 +46,9 @@ The `next` target can be configured via the configuration keys `forward` and `go
     * If this node is the last node in the graph, then do not forward
 3. If `goTo` is set, then resolve the address and forward to that target address (see [Address Schema](#address-schema))
 
+If the node implementation does not create other `dependent` arrows (i.e. modifying control flow), then not forwarding is the same as the flow terminating.
+
+
 ***
 
 # Flow Map and Flows
