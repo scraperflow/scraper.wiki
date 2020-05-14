@@ -120,9 +120,8 @@ For a `dispatched` arrow the flow map is copied for the newly created flow.
 If multiple `dependent` arrows originated from the same node, then the node implementation decides which order the flow map is forwarded in.
 This is usually marked in the generated control flow graph.
 
+Flow maps are used to carry data around and for dynamic node configuration dependent on the currently accessing flow map via templates.
 
-
-***
 
 
 ***
