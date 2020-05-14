@@ -1,5 +1,7 @@
 ### Taskflow Specification
 
+A taskflow can be written in both JSON (file ending `.jf`) and YML (file ending `.yf`).
+
 ```yml
 name: helloworld
 # entry: start
