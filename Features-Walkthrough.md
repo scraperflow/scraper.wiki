@@ -1,5 +1,7 @@
 To understand all features, please first familiarize yourself with the [Arrows and Nodes Model](Nodes-and-Arrows-Model) the framework is based on.
 
+All examples can be run by saving the content to a `.yf` file in a directory and executing `Scraper` in that directory (e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest`).
+
 # Taskflow Specification
 
 A taskflow can be written in both JSON (file ending `.jf`) and YML (file ending `.yf`).
