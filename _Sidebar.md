@@ -3,7 +3,7 @@
 * [ScraperFlow](https://wiki.scraper.server1.link)
 * [Quickstart](Quickstart)
 * [Examples](Examples)
-* [Program Model: Nodes and Arrows](Progam-Model:-Nodes-and-Arrows)
+* [Program Model: Nodes and Arrows](Nodes-and-Arrows-Model)
 * [Features Walkthrough](Features-Walkthrough)
   * [Taskflow Specification](Features-Walkthrough#taskflow-specification)
   * [Global Node Configuration](Features-Walkthrough#global-node-configuration)
