@@ -224,6 +224,40 @@ Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode), [ObjectTo
 
 # Node Addressing
 
+The absolute address schema is 
+`taskflow.graph.label` or `taskflow.graph.index`.
+
+Relative address schemas are allowed.
+
+`addr` as seen from a node can be (checked in this order):
+1. local node with label `addr`
+2. graph id `addr`
+3. imported taskflow `addr`
+
+`addr1.addr2` as seen from a node can be (checked in this order):
+1. node `addr2 in graph `addr1`
+2. graph `addr2` in imported taskflow `addr1`
+
+```
+name: myflow
+graphs:
+  start:
+    - type: PipeNode
+      pipeTargets: ["localnode", "localgraph", "graph.nodeingraph", "myflow.graph.0"]
+    - { type: EchoNode, log: "Finished!", forward: false }
+    - { type: EchoNode, log: "I'm addressed directly", label: localnode }
+
+  localgraph:
+    - { type: EchoNode, log: "localgraph!" }
+
+  graph:
+    - { type: EchoNode, log: "first node in graph!" }
+    - { type: EchoNode, log: "I'm accessed twice!", label: nodeingraph }
+```
+
+Addressing nodes inside graphs could make the resulting control flow less understandable:
+
+![out](https://user-images.githubusercontent.com/38429047/82028740-4f6c9b80-9696-11ea-898d-245bd66972bd.png)
 
 
 ***
