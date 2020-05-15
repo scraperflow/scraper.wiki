@@ -260,17 +260,14 @@ Addressing nodes inside graphs could make the resulting control flow less unders
 ![out](https://user-images.githubusercontent.com/38429047/82028740-4f6c9b80-9696-11ea-898d-245bd66972bd.png)
 
 
+
 ***
 
-# Composing Nested Taskflows (Importing)
-
-
+# Importing Other Taskflows
 
 
 ***
 
 # Global Node Configuration
 
-***
 
-# Importing Other Taskflows
