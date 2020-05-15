@@ -150,6 +150,26 @@ This example has no observable behavior.
 To inspect and use the contents of the flow map, templates can be used.
 
 
+```yml
+name: echoinspect
+graphs:
+  start:
+    - type: PipeNode
+      pipeTargets: [ok, ok2]    
+    - type: EchoNode
+      log: # print out a map
+        info: "My flow map contains both ok and ok2!"
+        ok: "{ok}"
+        ok2: "{ok2}"
+
+  # use JSON embedding to save a bit of space
+  ok: [ type: EchoNode
+        puts: {ok: hello} ]
+
+  ok2: [ type: EchoNode
+        puts: {ok2: world} ]
+
+``` 
 
 
 
@@ -164,8 +184,8 @@ A templating engine is embedded into Strings and follows a [simple grammar](http
 
 
 * `{X}`: Value of flow map at key `X`
-* `{X}[Y]`: List element at index `Y` of list `X`. It follows that `X` has to be a nested template which has to evaluate to a list
-* `{X@Y}`: Map element at key `Y` of map `X`. It follows that `X` has to be a nested template which has to evaluate to a map
+* `{X}[Y]`: List element at index `Y` of list `X`. It follows that `X` has to be a nested template which has to evaluate to a list and `Y` an Integer (or template that evaluates to an Integer)
+* `{X@Y}`: Map element at key `Y` of map `X`. It follows that `X` has to be a nested template which has to evaluate to a map and `Y` a String (or template that evaluates to an String)
 * `{X}{Y}`: String concatenation
 * `helloworld`: Static template
 
