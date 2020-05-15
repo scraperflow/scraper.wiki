@@ -152,9 +152,30 @@ To inspect and use the contents of the flow map, templates can be used.
 
 
 
+
+
+
 ***
 
 # Templates and Dynamic/Dependent Node Configuration
+
+To use flow map content and to make the configuration of nodes dependent on input, templates are used.
+A templating engine is embedded into Strings and follows a [simple grammar](https://github.com/scraperflow/scraper/blob/master/scraper-core/src/main/java/scraper/core/exp/Template.g4).
+
+
+* `{X}`: Value of flow map at key `X`
+* `{X}[Y]`: List element at index `Y` of list `X`. It follows that `X` has to be a nested template which has to evaluate to a list
+* `{X@Y}`: Map element at key `Y` of map `X`. It follows that `X` has to be a nested template which has to evaluate to a map
+* `{X}{Y}`: String concatenation
+* `helloworld`: Static template
+
+
+
+
+
+
+
+
 
 
 ***
