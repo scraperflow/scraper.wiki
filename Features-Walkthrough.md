@@ -203,13 +203,13 @@ graphs:
 
     - type: EchoNode
       puts:
-        myjsonouputdoc:
+        jsondoc:
           id: "{id}"
           title: "{title}"
           comments: "{comments}" # a list!
           new: true # some static information
     - type: ObjectToJsonStringNode
-      object: "{myjsonoutputdoc}"
+      object: "{jsondoc}"
       #result: "result"
     - type: WriteLineToFileNode
       output: "out.json"
