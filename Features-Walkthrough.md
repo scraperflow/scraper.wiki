@@ -195,20 +195,26 @@ This mechanism makes a simple [`EchoNode`](https://scraper.server1.link/?q=docs#
 Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `EchoNode` can be used for this purpose:
 
 ```
-- type: EchoNode
-  puts:
-    myjsonouputdoc:
-      id: "{id}"
-      title: "{title}"
-      comments: "{comments}" # a list!
-      new: true # some static information
-- type: ObjectToJsonStringNode
-  object: "{myjsonoutputdoc}"
-  #result: "result"
-- type: WriteLineToFileNode
-  output: "out.json"
-  line: "{result}"
-  overwrite: true
+name: staticoutput
+graphs:
+  start:
+    - type: EchoNode # replace this EchoNode with another taskflow that gathers information
+      puts: {id: 1, title: "hello world", comments: ["lorem", "ipsum"] }
+
+    - type: EchoNode
+      puts:
+        myjsonouputdoc:
+          id: "{id}"
+          title: "{title}"
+          comments: "{comments}" # a list!
+          new: true # some static information
+    - type: ObjectToJsonStringNode
+      object: "{myjsonoutputdoc}"
+      #result: "result"
+    - type: WriteLineToFileNode
+      output: "out.json"
+      line: "{result}"
+      overwrite: true
 ```
 
 Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode), [ObjectToJsonStringNode](https://scraper.server1.link/?q=docs#ObjectToJsonStringNode), [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode)
