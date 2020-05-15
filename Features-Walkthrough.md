@@ -173,13 +173,16 @@ graphs:
       pipeTargets: [ok, ok2]    
     - type: EchoNode
       log: # print out a map
-        info: "My flow map contains both ok and ok2!"
-        ok: "{ok}"
-        ok2: "{ok2}"
+        info: "My input contains a list at oklist and a map at okmap"
+        # {oklist} resolves to the list, {_}[0] inspects the content
+        msg1: "{{oklist}}[0] {{oklist}}[1]" 
+        msg2: "{okmap}"
+        msg3: "Is {{okmap}@age} years old"
 
   # use JSON embedding to save a bit of space
-  ok: [ {type: EchoNode, puts: {ok: hello}} ]
-  ok2: [ {type: EchoNode, puts: {ok2: world}} ]
+  ok: [ {type: EchoNode, puts: {oklist: [hello, world]}} ]
+  # age: 25 does not work, as it is an integer and not a String
+  ok2: [ {type: EchoNode, puts: {okmap: {name: smith, age: "25"}}} ]
 
 ``` 
 
