@@ -186,12 +186,32 @@ graphs:
 
 ``` 
 
+For the `log` configuration of [`Node`](https://scraper.server1.link/?q=docs#Node) we use the fact that it has the type `T<?>`. 
+This means String templates can be inside lists and maps, too. 
+Every nested template is evaluted. 
+This mechanism makes a simple [`EchoNode`](https://scraper.server1.link/?q=docs#EchoNode) quite powerful, as it allows the user to build custom JSON objects to use or store.
 
 
+Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `EchoNode` can be used for this purpose:
 
+```
+- type: EchoNode
+  puts:
+    myjsonouputdoc:
+      id: "{id}"
+      title: "{title}"
+      comments: "{comments}" # a list!
+      new: true # some static information
+- type: ObjectToJsonStringNode
+  object: "{myjsonoutputdoc}"
+  #result: "result"
+- type: WriteLineToFileNode
+  output: "out.json"
+  line: "{result}"
+  overwrite: true
+```
 
-
-
+Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode), [ObjectToJsonStringNode](https://scraper.server1.link/?q=docs#ObjectToJsonStringNode), [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode)
 
 
 ***
