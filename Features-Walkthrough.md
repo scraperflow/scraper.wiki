@@ -150,30 +150,6 @@ This example has no observable behavior.
 To inspect and use the contents of the flow map, templates can be used.
 
 
-```yml
-name: echoinspect
-graphs:
-  start:
-    - type: PipeNode
-      pipeTargets: [ok, ok2]    
-    - type: EchoNode
-      log: # print out a map
-        info: "My flow map contains both ok and ok2!"
-        ok: "{ok}"
-        ok2: "{ok2}"
-
-  # use JSON embedding to save a bit of space
-  ok: [ type: EchoNode
-        puts: {ok: hello} ]
-
-  ok2: [ type: EchoNode
-        puts: {ok2: world} ]
-
-``` 
-
-
-
-
 
 ***
 
@@ -189,6 +165,23 @@ A templating engine is embedded into Strings and follows a [simple grammar](http
 * `{X}{Y}`: String concatenation
 * `helloworld`: Static template
 
+```yml
+name: echoinspect
+graphs:
+  start:
+    - type: PipeNode
+      pipeTargets: [ok, ok2]    
+    - type: EchoNode
+      log: # print out a map
+        info: "My flow map contains both ok and ok2!"
+        ok: "{ok}"
+        ok2: "{ok2}"
+
+  # use JSON embedding to save a bit of space
+  ok: [ {type: EchoNode, puts: {ok: hello}} ]
+  ok2: [ {type: EchoNode, puts: {ok2: world}} ]
+
+``` 
 
 
 
