@@ -1,1 +1,28 @@
-User Quickstart
+# Quickstart
+
+* Use the [latest runnable jar release](https://github.com/scraperflow/scraper/releases) or the docker image `albsch/scraper:latest`
+* Download desired [plugin releases](https://github.com/scraperflow/scraper-plugins) and additional [node implementations](https://github.com/scraperflow/scraper-nodes)
+* Use the [documentation](docs.scraper.server1.link/) of the official nodes for usage
+
+
+# Quick Example - Github Stars
+
+Extract stars from raw HTML data periodically.
+
+```
+name: ghstars
+graphs:
+  start:
+    - { type: HttpRequestNode, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000 }
+    - type: RegexNode 
+      regex: "\\<a.*?stargazers.*?\\>\\s.*?(\\d)+" 
+      content: "{response}"
+      groups: { stars: 1 }
+    - { type: EchoNode, log: "Got {{{output}}[0]@stars} stars", goTo: start }
+```
+Used nodes: [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode), [RegexNode](https://scraper.server1.link/?q=docs#RegexNode), [EchoNode](https://scraper.server1.link/?q=docs#EchoNode)
+This job will crash once the API changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
+
+Possible improvements:
+* Use [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode) to archive data persistently
+* Use [PeriodicNode](https://scraper.server1.link/?q=docs#PeriodicNode) to not crash on non-API errors
