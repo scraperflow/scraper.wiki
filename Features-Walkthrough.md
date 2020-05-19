@@ -265,6 +265,10 @@ Addressing nodes inside graphs could make the resulting control flow less unders
 
 # Importing Other Taskflows
 
+Importing is used to modularize the taskflow.
+The addressing can only happen from parent to child:
+nodes in a child taskflow cannot address nodes in a parent task flow.
+
 
 ***
 
