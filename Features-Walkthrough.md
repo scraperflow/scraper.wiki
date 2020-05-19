@@ -293,6 +293,8 @@ graphs:
 When using more than one specification, the main specification has to be supplied as a command line argument,
 e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 
+![out](https://user-images.githubusercontent.com/38429047/82302570-1136eb00-99ba-11ea-8d28-1292b4679adc.png)
+
 ***
 
 # Global Node Configuration
