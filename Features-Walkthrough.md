@@ -271,7 +271,7 @@ nodes in a child taskflow cannot address nodes in a parent task flow.
 
 The design of importing taskflows is under discussion and feedback is welcome.
 
-Currently, `imports` is a map where the key specifies the path of the taskflow to import.
+Currently, `imports` is a map where the key specifies the path of the taskflow to import and the value is unused.
 
 `myflow.yf`:
 ```
