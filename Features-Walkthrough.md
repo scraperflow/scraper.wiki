@@ -295,28 +295,8 @@ e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 
 ![out](https://user-images.githubusercontent.com/38429047/82302570-1136eb00-99ba-11ea-8d28-1292b4679adc.png)
 
-***
 
-# Global Node Configuration
 
-Global node configurations can be specified by node type or regex match on node types.
-Regex have to be surrounded by `//`.
-
-```
-name: myflow
-globalNodeConfigurations:
-  EchoNode:
-    log: "Global logging"
-  "/Pipe.*/":
-    log: "My target is tar"
-    pipeTargets: [tar]
-graphs:
-  start:
-    - { type: EchoNode, log: "hello"}
-    - { type: PipeNode }
-  tar:
-    - { type: EchoNode }
-```
 
 ***
 
@@ -363,6 +343,32 @@ Executing `cfg` will yield (e.g.  `docker run -v "$PWD":/rt/ --rm albsch/scraper
 ![out](https://user-images.githubusercontent.com/38429047/82330297-f167ed00-99e2-11ea-8154-2949b588f95c.png)
 
 Currently, crossed arrows are depicted as `red` arrows in the flow graph generator.
+
+
+
+***
+
+# Global Node Configuration
+
+Global node configurations can be specified by node type or regex match on node types.
+Regex have to be surrounded by `//`.
+
+```
+name: myflow
+globalNodeConfigurations:
+  EchoNode:
+    log: "Global logging"
+  "/Pipe.*/":
+    log: "My target is tar"
+    pipeTargets: [tar]
+graphs:
+  start:
+    - { type: EchoNode, log: "hello"}
+    - { type: PipeNode }
+  tar:
+    - { type: EchoNode }
+```
+
 
 
 ***
