@@ -12,6 +12,7 @@
   * [Templates and Dynamic/Dependent Node Configuration](Features-Walkthrough#templates-and-dynamicdependent-node-configuration)
   * [Node Addressing](Features-Walkthrough#node-addressing)
   * [Importing Other Taskflows](Features-Walkthrough#importing-other-taskflows)
+  * [Flow Graph Generation](Features-Walkthrough#flow-graph-generation) 
   * [Global Node Configuration](Features-Walkthrough#global-node-configuration)
   * [Custom Nodes](Features-Walkthrough#custom-nodes)
 * [Releases & Plugins](Releases-and-Plugins)
