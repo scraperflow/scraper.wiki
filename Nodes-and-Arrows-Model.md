@@ -68,7 +68,7 @@ However, they should be used with care because they could introduce side effects
 ![image](https://user-images.githubusercontent.com/38429047/82327651-02aefa80-99df-11ea-8e42-302df9ea63d2.png)
 
 
-# Remark about Implementation Decision
+# Implementation Decisions
 
 What data flows along the arrows, how to handle multiple `dependent` arrows, and how to handle `crossed` arrows is up to implementation of the nodes and the framework.
 
