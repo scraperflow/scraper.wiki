@@ -363,7 +363,7 @@ Place custom nodes in `nodes` and they will be compiled and provided to `Scraper
 
 For more information on node implementation features, read the node developer guide.
 
-For complex nodes with dependencies, include them as fully built `jar`s instead, but putting them in the `/nodes` folder or provide them for the runnable jar:
+For complex nodes with dependencies, include them as fully built `jar`s instead, by putting them in the `/nodes` folder or provide them for the runnable jar:
 
 `docker run -v "$PWD":/rt/ -v "$PWD":/nodes/ --rm albsch/scraper:latest`
 
