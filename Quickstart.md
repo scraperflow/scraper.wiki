@@ -21,6 +21,7 @@ graphs:
     - { type: EchoNode, log: "Got {{{output}}[0]@stars} stars", goTo: start }
 ```
 Used nodes: [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode), [RegexNode](https://scraper.server1.link/?q=docs#RegexNode), [EchoNode](https://scraper.server1.link/?q=docs#EchoNode)
+
 This job will crash once the API changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
 
 Possible improvements:
