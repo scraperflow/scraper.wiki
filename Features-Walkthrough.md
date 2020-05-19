@@ -269,6 +269,29 @@ Importing is used to modularize the taskflow.
 The addressing can only happen from parent to child:
 nodes in a child taskflow cannot address nodes in a parent task flow.
 
+The design of importing taskflows is under discussion and feedback is welcome.
+
+Currently, `imports` is a map where the key specifies the path of the taskflow to import.
+
+`myflow.yf`:
+```
+name: myflow
+imports:
+  import.yf:
+graphs:
+  start:
+    - { type: EchoNode, log: hello, goTo: importedflow.gohere }
+```
+`import.yf`:
+```
+name: importedflow
+graphs:
+  gohere:
+    - { type: EchoNode, log: "I'm here now" }
+```
+
+When using more than one specification, the main specification has to be supplied as a command line argument,
+e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 
 ***
 
