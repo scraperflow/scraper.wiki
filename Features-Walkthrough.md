@@ -318,6 +318,52 @@ graphs:
     - { type: EchoNode }
 ```
 
+***
+
+# Example Flow Graph
+
+The core framework is able to generate flow graphs to visualize the specification via the nodes and arrows model.
+
+`root.yf`:
+```
+name: root
+imports:
+  child.yf:
+graphs:
+  start:
+    - { type: EchoNode, log: "Starting taskflow"}
+    - { type: PipeNode, pipeTargets: [arg1, root.arg2.0] }
+    - { type: EchoNode, log: "Finished: {arg1} {arg2}!"}
+
+  arg1:
+    - { type: EchoNode, puts: {elements: ["1","2","4","5","6"]} }
+    - { type: MapNode, list: "{elements}", mapTarget: child.api, putElement: a }
+    - { type: EchoNode, puts: {arg1: hello}}
+
+  arg2:
+    - { type: EchoNode }
+    - { type: EchoNode, puts: {elements: ["wo", "rl", "d"]} }
+    - { type: MapNode, list: "{elements}", mapTarget: child.api, putElement: a }
+    - { type: EchoNode, puts: {arg2: "{{elements}}[0]"} }
+```
+
+
+`child.yf`:
+```
+name: child
+graphs:
+  # API
+  # a :: String
+  api:
+    - { type: EchoNode, log: "Got input {a}"}
+```
+
+Executing `cfg` will yield (e.g.  `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest root.yf cfg exit`)
+
+![out](https://user-images.githubusercontent.com/38429047/82330297-f167ed00-99e2-11ea-8154-2949b588f95c.png)
+
+Currently, crossed arrows are depicted as `red` arrows in the flow graph generator.
+
 
 ***
 
