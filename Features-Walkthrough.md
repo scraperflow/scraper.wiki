@@ -300,3 +300,50 @@ e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 # Global Node Configuration
 
 
+
+***
+
+# Custom Nodes
+
+To compile custom nodes, the need to be in the top level `scraper` Java package. The `api` and `annotations` jar is needed to compile.
+
+Example:
+
+```java
+package scraper;
+
+import scraper.annotations.NotNull;
+import scraper.annotations.node.*;
+import scraper.api.flow.FlowMap;
+import scraper.api.node.container.*;
+import scraper.api.node.type.FunctionalNode;
+import scraper.api.template.T;
+
+@NodePlugin("1.0.0")
+public class MyNode implements FunctionalNode {
+    @FlowKey(defaultValue = "\"default\"") private T<String> config = new T<>(){};
+    @Override public void modify(FunctionalNodeContainer n, FlowMap o) {
+        String x = o.eval(config);
+        n.log(NodeLogLevel.ERROR, "Hello, {}!", x);
+    }
+}
+```
+
+Save as `MyNode.java`.
+The docker image provides an easy way to include custom nodes:
+
+```
+name: myflow
+graphs:
+  start:
+    - { type: MyNode, config: "hello !"}
+```
+
+Place custom nodes in `nodes` and they will be compiled and provided to `Scraper`.
+
+`docker run -v "$PWD":/rt/ -v "$PWD/nodes":/custom/ --rm albsch/scraper:latest`
+
+For more information on node implementation features, read the node developer guide.
+
+
+
