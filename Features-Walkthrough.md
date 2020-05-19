@@ -299,6 +299,24 @@ e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 
 # Global Node Configuration
 
+Global node configurations can be specified by node type or regex match on node types.
+Regex have to be surrounded by `//`.
+
+```
+name: myflow
+globalNodeConfigurations:
+  EchoNode:
+    log: "Global logging"
+  "/Pipe.*/":
+    log: "My target is tar"
+    pipeTargets: [tar]
+graphs:
+  start:
+    - { type: EchoNode, log: "hello"}
+    - { type: PipeNode }
+  tar:
+    - { type: EchoNode }
+```
 
 
 ***
