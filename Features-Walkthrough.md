@@ -320,7 +320,7 @@ graphs:
 
 ***
 
-# Example Flow Graph
+# Flow Graph Generation
 
 The core framework is able to generate flow graphs to visualize the specification via the nodes and arrows model.
 
