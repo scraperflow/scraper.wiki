@@ -27,4 +27,4 @@ This job will crash once the API changes. Furthermore, it crashes on unexpected 
 Possible improvements:
 * Use [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode) to archive data persistently
 * Use another [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode) to generate a call to another micro service
-* Use [PeriodicNode](https://scraper.server1.link/?q=docs#PeriodicNode) to not crash on non-API errors
+* Use [PeriodicNode](https://scraper.server1.link/?q=docs#PeriodicNode) which uses `dispatched` arrows to not crash on non-API errors
