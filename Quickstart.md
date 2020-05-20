@@ -22,6 +22,14 @@ graphs:
 ```
 Used nodes: [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode), [RegexNode](https://scraper.server1.link/?q=docs#RegexNode), [EchoNode](https://scraper.server1.link/?q=docs#EchoNode)
 
+Save this content into `ghstars.yf` file and execute scraper in a directory only containing `ghstars.yf`:
+
+      docker run -v "$PWD":/rt/ --rm albsch/scraper:latest
+
+or, if the runnable jar is used:
+      
+      java -cp "*" scraper.app.Scraper
+
 This job will crash once the API changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
 
 Possible improvements:
