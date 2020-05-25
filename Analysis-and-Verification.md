@@ -38,3 +38,5 @@ Examples that can be type-checked:
 
 * `"{x}" : T`, where `x` is assigned by a previous node with `L<T> = "x"`.
 * `"{{x}}" : T`, where `"{x}"` has to be well-typed `String`. In addition, the value `v` of `"{x}"` has to be known and there is a previous node with `L<T> = "v"`. Additional layers of indirection need more static information.
+
+The type rule is similar to a variable assignment where `goto`s are allowed, with the difference that it depends on all possible incoming `goto` uses.
