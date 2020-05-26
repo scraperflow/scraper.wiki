@@ -40,3 +40,10 @@ Examples that can be type-checked:
 * `"{{x}}" : T`, where `"{x}"` has to be well-typed `String`. In addition, the value `v` of `"{x}"` has to be known and there is a previous node with `L<T> = "v"`. Additional layers of indirection need more static information.
 
 The type rule is similar to a variable assignment where `goto`s are allowed, with the difference that it depends on all possible incoming `goto` uses.
+
+
+## Location and Template Binding
+
+Locations can depend on the template type, e.g. `EchoNode`.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{&space;\Gamma&space;\vdash&space;\tau&space;:&space;T&space;}{&space;L_\tau&space;=&space;v&space;:&space;T&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{&space;\Gamma&space;\vdash&space;\tau&space;:&space;T&space;}{&space;L_\tau&space;=&space;v&space;:&space;T&space;}" title="\frac{ \Gamma \vdash \tau : T }{ L_\tau = v : T }" /></a>
