@@ -4,7 +4,11 @@
 
 
 
-# Node Typing 
+# Node and Taskflow Typing 
+
+A taskflow is well-typed if all its nodes are well-typed.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\frac{&space;\forall&space;N&space;\in&space;Spec&space;:&space;\Gamma&space;\vdash&space;N&space;}{&space;\Gamma&space;\vdash&space;Spec&space;}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\frac{&space;\forall&space;N&space;\in&space;Spec&space;:&space;\Gamma&space;\vdash&space;N&space;}{&space;\Gamma&space;\vdash&space;Spec&space;}" title="\frac{ \forall N \in Spec : \Gamma \vdash N }{ \Gamma \vdash Spec }" /></a>
 
 A node is well-typed if all its (input) templates are well-typed.
 
