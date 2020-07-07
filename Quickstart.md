@@ -1,6 +1,6 @@
 # Quickstart
 
-* Use the [latest runnable jar release](https://github.com/scraperflow/scraper/releases) or the docker image `albsch/scraper:latest`
+* Use the [latest modular jar release](https://github.com/scraperflow/scraper/releases) or the docker image `albsch/scraper:latest`
 * Download desired [plugin releases](https://github.com/scraperflow/scraper-plugins) and additional [node implementations](https://github.com/scraperflow/scraper-nodes)
 * Use the [documentation](docs.scraper.server1.link/) of the official nodes for usage
 
