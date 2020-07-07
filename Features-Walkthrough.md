@@ -130,15 +130,16 @@ graphs:
     - type: EchoNode
       log: "My flow map contains both ok and ok2!"
 
+
   ok:
     - type: EchoNode
-      puts: # fills key ok in the accepting flow map
-        ok: hello
+      put: ok # fills key ok in the accepting flow map
+      value: hello
 
   ok2:
     - type: EchoNode
-      puts: # fills key ok2 in the accepting flow map
-        ok2: hello
+      put: ok2 # fills key ok2 in the accepting flow map
+      value: hello
 
 ``` 
 
