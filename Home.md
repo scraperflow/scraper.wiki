@@ -1,7 +1,7 @@
 Scraper - A Composable Taskflow Framework
 =========================================
 
-![version](https://img.shields.io/badge/version-0.11.4-green.svg)
+![version](https://img.shields.io/badge/version-0.13.2-green.svg)
 ![language](https://img.shields.io/badge/language-java13-blue.svg)
 ![build](https://img.shields.io/badge/build-gradle-yellowgreen.svg)
 
