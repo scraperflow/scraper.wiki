@@ -179,10 +179,10 @@ graphs:
         msg3: "Is {{okmap}@age} years old"
 
   # use JSON embedding to save a bit of space
-  ok: [ {type: EchoNode, puts: {oklist: [hello, world]}} ]
+  ok: [ {type: EchoNode, put: oklist, value: [hello, world] } ]
   # age: 25 does not work, as it is an integer and not a String
-  ok2: [ {type: EchoNode, puts: {okmap: {name: smith, age: "25"}}} ]
-
+  # using 25 causes the typechecker to throw an error, prohibiting the execution of the workflow
+  ok2: [ {type: EchoNode, put: okmap, value: {name: smith, age: "25"} } ]
 ``` 
 
 For the `log` configuration of [`Node`](https://scraper.server1.link/?q=docs#Node) we use the fact that it has the type `T<?>`. 
