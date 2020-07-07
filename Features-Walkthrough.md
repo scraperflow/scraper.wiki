@@ -185,28 +185,31 @@ graphs:
   ok2: [ {type: EchoNode, put: okmap, value: {name: smith, age: "25"} } ]
 ``` 
 
-For the `log` configuration of [`Node`](https://scraper.server1.link/?q=docs#Node) we use the fact that it has the type `T<?>`. 
+For the `log` configuration of [`Node`](https://scraper.server1.link/?q=docs#Node) we use the fact that it has the type `T<?>` (which is the same as `T<Object>` in Scraper). 
 This means String templates can be inside lists and maps, too. 
 Every nested template is evaluted. 
-This mechanism makes a simple [`EchoNode`](https://scraper.server1.link/?q=docs#EchoNode) quite powerful, as it allows the user to build custom JSON objects to use or store.
+In contrast, `put` of [`EchoNode`](https://scraper.server1.link/?q=docs#EchoNode) has the type `T<A>`, so only homogeneous lists and maps are allowed by the type checker.
+If you need to build complex JSON objects, [`JsonObjectNode`](https://scraper.server1.link/?q=docs#JsonObjectNode) can be used.
+It has the same API but the type is `T<Object>`, therefore the resulting output has less type information and is more dangerous to use.
 
-
-Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `EchoNode` can be used for this purpose:
+Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `JsonObjectNode` can be used for this purpose:
 
 ```
 name: staticoutput
 graphs:
   start:
-    - type: EchoNode # replace this EchoNode with another taskflow that gathers information
-      puts: {id: 1, title: "hello world", comments: ["lorem", "ipsum"] }
+    # replace these EchoNodes with another taskflow that gathers information
+    - {type: EchoNode, put: id, value: 1}
+    - {type: EchoNode, put: title, value: "hello world"}
+    - {type: EchoNode, put: comments, value: ["lorem", "ipsum"]}
 
-    - type: EchoNode
-      puts:
-        jsondoc:
-          id: "{id}"
-          title: "{title}"
-          comments: "{comments}" # a list!
-          new: true # some static information
+    - type: JsonObjectNode # Using EchoNode results in a type error!
+      put: jsondoc
+      value:
+        id: "{id}"
+        title: "{title}"
+        comments: "{comments}" # a list!
+        new: true # some static information
     - type: ObjectToJsonStringNode
       object: "{jsondoc}"
       #result: "result"
@@ -216,7 +219,7 @@ graphs:
       overwrite: true
 ```
 
-Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode), [ObjectToJsonStringNode](https://scraper.server1.link/?q=docs#ObjectToJsonStringNode), [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode)
+Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode), [JsonObjectNode](https://scraper.server1.link/?q=docs#JsonObjectNode),[ObjectToJsonStringNode](https://scraper.server1.link/?q=docs#ObjectToJsonStringNode), [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode)
 
 
 ***
@@ -257,8 +260,6 @@ graphs:
 Addressing nodes inside graphs could make the resulting control flow less understandable:
 
 ![out](https://user-images.githubusercontent.com/38429047/82028740-4f6c9b80-9696-11ea-898d-245bd66972bd.png)
-
-
 
 ***
 
@@ -315,15 +316,15 @@ graphs:
     - { type: EchoNode, log: "Finished: {arg1} {arg2}!"}
 
   arg1:
-    - { type: EchoNode, puts: {elements: ["1","2","4","5","6"]} }
+    - { type: EchoNode, put: elements, value: ["1","2","4","5","6"] }
     - { type: MapNode, list: "{elements}", mapTarget: child.api, putElement: a }
-    - { type: EchoNode, puts: {arg1: hello}}
+    - { type: EchoNode, put: arg1, value: hello}
 
   arg2:
     - { type: EchoNode }
-    - { type: EchoNode, puts: {elements: ["wo", "rl", "d"]} }
+    - { type: EchoNode, put: elements, value: ["wo", "rl", "d"] }
     - { type: MapNode, list: "{elements}", mapTarget: child.api, putElement: a }
-    - { type: EchoNode, puts: {arg2: "{{elements}}[0]"} }
+    - { type: EchoNode, put: arg2, value: "{{elements}}[0]" }
 ```
 
 
@@ -367,60 +368,6 @@ graphs:
   tar:
     - { type: EchoNode }
 ```
-
-
-
-***
-
-# Custom Nodes
-
-To compile custom nodes, the need to be in the top level `scraper` Java package. The `api` and `annotations` jar is needed to compile.
-
-Example:
-
-```java
-package scraper;
-
-import scraper.annotations.NotNull;
-import scraper.annotations.node.*;
-import scraper.api.flow.FlowMap;
-import scraper.api.node.container.*;
-import scraper.api.node.type.FunctionalNode;
-import scraper.api.template.T;
-
-@NodePlugin("1.0.0")
-public class MyNode implements FunctionalNode {
-    @FlowKey(defaultValue = "\"default\"") private T<String> config = new T<>(){};
-    @Override public void modify(FunctionalNodeContainer n, FlowMap o) {
-        String x = o.eval(config);
-        n.log(NodeLogLevel.ERROR, "Hello, {}!", x);
-    }
-}
-```
-
-Save as `MyNode.java`.
-The docker image provides an easy way to include custom nodes:
-
-```
-name: myflow
-graphs:
-  start:
-    - { type: MyNode, config: "hello !"}
-```
-
-Place custom nodes in `nodes` and they will be compiled and provided to `Scraper`.
-
-`docker run -v "$PWD":/rt/ -v "$PWD/nodes":/custom/ --rm albsch/scraper:latest`
-
-For more information on node implementation features, read the node developer guide.
-
-For complex nodes with dependencies, include them as fully built `jar`s instead, by putting them in the `/nodes` folder or provide them for the runnable jar:
-
-`docker run -v "$PWD":/rt/ -v "$PWD":/nodes/ --rm albsch/scraper:latest`
-
-If you assume your node jars and the runnable Scraper jar reside in the same folder:
-
-`java -cp "*" scraper.app.Scraper`
 
 
 
