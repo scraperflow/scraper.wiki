@@ -13,7 +13,7 @@ Extract stars from raw HTML data periodically.
 name: ghstars
 graphs:
   start:
-    - { type: HttpRequestNode, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000 }
+    - { type: HttpRequestNode, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000, response: response }
     - type: RegexNode 
       regex: "\\<a.*?stargazers.*?\\>\\s.*?(\\d)+" 
       content: "{response}"
