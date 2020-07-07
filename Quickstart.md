@@ -26,9 +26,7 @@ Save this content into `ghstars.yf` file and execute scraper in a directory only
 
       docker run -v "$PWD":/rt/ --rm albsch/scraper:latest
 
-or, if the runnable jar is used:
-      
-      java -cp "*" scraper.app.Scraper
+or use the supplied run script with the modular jar release.
 
 This job will crash once the API changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
 
