@@ -2,7 +2,7 @@ Scraper - A Composable Taskflow Framework
 =========================================
 
 ![version](https://img.shields.io/badge/version-0.13.2-green.svg)
-![language](https://img.shields.io/badge/language-java13-blue.svg)
+![language](https://img.shields.io/badge/language-java9+(JPMS)-blue.svg)
 ![build](https://img.shields.io/badge/build-gradle-yellowgreen.svg)
 
 [![pipeline status](https://git.server1.link/scraper/scraper/badges/master/pipeline.svg)](https://git.server1.link/scraper/scraper/commits/master)
@@ -35,7 +35,7 @@ FAQ
 =========================================
 
 * Which Java versions are supported?
-  * Only Java 12 and higher is supported
+  * Only Java 9 and higher is supported
 
 Publications
 =========================================
