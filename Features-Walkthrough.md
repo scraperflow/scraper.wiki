@@ -47,16 +47,16 @@ Each node in a graph can be configured depending on its implementation.
 A node is a key-value map in the specification.
 The documentation for each configuration of the core and dev Scraper nodes can be found [here](https://docs.scraper.server1.link). The documentation (for your own nodes) can be generated, for more information see the [Generating Node Documentation](Generating-Node-Documentation) section of the developer guide.
 
-Example: `EchoNode` creating a static output at key `obj` ([EchoNode Documentation](https://scraper.server1.link/?q=docs)):
+Example: `EchoNode` creating a static output at key `obj` of type `Map<String, String>` ([EchoNode Documentation](https://scraper.server1.link/?q=docs)):
 
 ```yml
     - type: EchoNode
       log: "Creating object"
-      put: obj:
+      put: obj
       value:   
-        id: 10
-        name: smith
-        age: 20
+        id: "10"
+        name: "smith"
+        age: "20"
 ```
 
 The types of the node configuration has to match the types defined in the node implementation, which can be checked with the generated documentation:
