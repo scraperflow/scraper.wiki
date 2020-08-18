@@ -80,7 +80,7 @@ The `next` target can be configured via the configuration keys `forward` and `go
 1. If `forward` is `false`, then do not forward
 2. If `goTo` is not set, then forward to the following node in the graph (list) this node is in
     * If this node is the last node in the graph, then do not forward
-3. If `goTo` is set, then resolve the address and forward to that target address (see [Address Schema](#address-schema))
+3. If `goTo` is set, then resolve the address and forward to that target address (see [Address Schema](#node-addressing))
 
 If the node implementation does not create other `dependent` arrows (i.e. modifying control flow), then not forwarding is the same as the flow terminating.
 
@@ -160,7 +160,7 @@ A templating engine is embedded into Strings and follows a [simple grammar](http
 
 * `{X}`: Value of flow map at key `X`
 * `{X}[Y]`: List element at index `Y` of list `X`. It follows that `X` has to be a nested template which has to evaluate to a list and `Y` an Integer (or template that evaluates to an Integer)
-* `{X@Y}`: Map element at key `Y` of map `X`. It follows that `X` has to be a nested template which has to evaluate to a map and `Y` a String (or template that evaluates to an String)
+* `{X@Y}`: Map element at key `Y` of map `X`. It follows that `X` has to be a nested template which has to evaluate to a map and `Y` a String (or template that evaluates to a String)
 * `{X}{Y}`: String concatenation
 * `helloworld`: Static template
 
