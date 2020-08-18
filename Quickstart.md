@@ -13,11 +13,12 @@ Extract stars from raw HTML data periodically.
 name: ghstars
 graphs:
   start:
-    - { type: HttpRequestNode, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000, response: response }
+    - { type: HttpRequestNode, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000, put: response }
     - type: RegexNode 
       regex: "\\<a.*?stargazers.*?\\>\\s.*?(\\d)+" 
       content: "{response}"
       groups: { stars: 1 }
+      output: output
     - { type: EchoNode, log: "Got {{{output}}[0]@stars} stars", goTo: start }
 ```
 Used nodes: [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode), [RegexNode](https://scraper.server1.link/?q=docs#RegexNode), [EchoNode](https://scraper.server1.link/?q=docs#EchoNode)
@@ -28,7 +29,7 @@ Save this content into `ghstars.yf` file and execute scraper in a directory only
 
 or use the supplied run script with the modular jar release.
 
-This job will crash once the API changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
+This job will crash once the API of Github changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
 
 Possible improvements:
 * Use [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode) to archive data persistently
