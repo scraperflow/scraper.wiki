@@ -1,1 +1,1 @@
-A collection of examples
+For a collection of examples see [Scraper Jobs](https://github.com/scraperflow/scraper-jobs) repository.
