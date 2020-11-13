@@ -15,7 +15,6 @@
   * [Flow Graph Generation](Features-Walkthrough#flow-graph-generation) 
   * [Global Node Configuration](Features-Walkthrough#global-node-configuration)
   * [Custom Nodes](Features-Walkthrough#custom-nodes)
-* [Releases & Plugins](Releases-and-Plugins)
 
 ***
 
