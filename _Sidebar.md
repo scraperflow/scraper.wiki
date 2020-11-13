@@ -25,7 +25,3 @@
 * [Generating Node Documentation](Generating-Node-Documentation)
 
 ***
-
-### Topics
-
-[Analysis and Verification](https://github.com/scraperflow/scraper/wiki/Analysis-and-Verification)
