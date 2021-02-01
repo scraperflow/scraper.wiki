@@ -199,7 +199,7 @@ It has the same API but the type is `T<Object>`, therefore the resulting output 
 
 Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `JsonObject` can be used for this purpose:
 
-```
+```yml
 name: staticoutput
 graphs:
   start:
@@ -245,7 +245,7 @@ Relative address schemas are allowed.
 1. node `addr2 in graph `addr1`
 2. graph `addr2` in imported taskflow `addr1`
 
-```
+```yml
 name: myflow
 graphs:
   start:
