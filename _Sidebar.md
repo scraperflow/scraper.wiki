@@ -15,7 +15,7 @@
   * [Flow Graph Generation](Features-Walkthrough#flow-graph-generation) 
   * [Global Node Configuration](Features-Walkthrough#global-node-configuration)
   * [Custom Nodes](Features-Walkthrough#custom-nodes)
-
+* [Scraper Formats](Scraper-Formats)
 ***
 
 ### Developer's Guide
