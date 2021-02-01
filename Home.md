@@ -5,7 +5,7 @@ Scraper - A Composable Taskflow Framework
 ![language](https://img.shields.io/badge/language-java11+(JPMS)-blue.svg)
 ![build](https://img.shields.io/badge/build-gradle-yellowgreen.svg)
 
-[![pipeline status](https://git.server1.link/scraper/scraper/badges/master/pipeline.svg)](https://git.server1.link/scraper/scraper/commits/master)
+![Java CI with Gradle](https://github.com/scraperflow/scraper/workflows/Java%20CI%20with%20Gradle/badge.svg)
 
 Scraper is a framework which enables flow-based programming in a declarative way. 
 It is based on two main components: 
