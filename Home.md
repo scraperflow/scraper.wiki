@@ -11,6 +11,8 @@ Scraper is a framework which enables flow-based programming in a declarative way
 It is based on two main components: 
 the core which translates the declarative description into a format that is understood by
 the framework, and the actual nodes which can be composed to construct a workflow.
+The workflow specification is statically checked to ensure that the configuration is well-typed against the composition of nodes.
+
 
 The main goal of this framework is to facilitate reuse of code (nodes) and help
 managing control flow of programs in an easy way (control flow graph).
