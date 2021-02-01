@@ -4,7 +4,11 @@ All examples can be run by saving the specification to a `.yf` file in a directo
 
 # Taskflow Specification
 
-A taskflow can be written in both JSON (file ending `.jf`) and YML (file ending `.yf`).
+A taskflow can be written in both JSON (file ending `.jf` or `.json`) and YML (file ending `.yf` or `.yaml`, `.yml`).
+These are the 2 core parsers provided with Scraper with full functionality included.
+For more types of parsers or how to implement your own format, see the section [Scraper Formats](Scraper-Formats).
+
+An example specification in YML can be defined as follows:
 
 ```yml
 name: helloworld
@@ -13,14 +17,14 @@ name: helloworld
 # imports: {}
 graphs:
   start:
-    - type: EchoNode
+    - type: Echo
       log: "Hello world!"
-    - type: EchoNode
+    - type: Echo
       log: "I accept the output of the previous node!"
-    - type: EchoNode
+    - type: Echo
       log: "I'm the last node in the graph!"
   other:
-    - type: EchoNode
+    - type: Echo
       log: "I'm not reachable and not used :("
 ```
 
@@ -45,12 +49,13 @@ Optional:
 
 Each node in a graph can be configured depending on its implementation.
 A node is a key-value map in the specification.
-The documentation for each configuration of the core and dev Scraper nodes can be found [here](https://docs.scraper.server1.link). The documentation (for your own nodes) can be generated, for more information see the [Generating Node Documentation](Generating-Node-Documentation) section of the developer guide.
+The documentation for each configuration of the core and some additional development Scraper nodes can be found [here](https://docs.scraper.server1.link). The documentation (for your own nodes) can be generated, for more information see the [Generating Node Documentation](Generating-Node-Documentation) section of the developer guide.
+A template for developing and packaging your own custom nodes quickly can be found in the [Developing Custom Nodes](developing-custom-nodes) section.
 
-Example: `EchoNode` creating a static output at key `obj` of type `Map<String, String>` ([EchoNode Documentation](https://scraper.server1.link/?q=docs)):
+Example: `Echo` creating a static output at key `obj` of type `Map<String, String>` ([Echo Documentation](https://scraper.server1.link/?q=docs#Echo)):
 
 ```yml
-    - type: EchoNode
+    - type: Echo
       log: "Creating object"
       put: obj
       value:   
@@ -88,18 +93,18 @@ If the node implementation does not create other `dependent` arrows (i.e. modify
 name: goto
 graphs:
   start:
-    - type: EchoNode
+    - type: Echo
       goTo: other
-    - type: EchoNode
+    - type: Echo
       log: "I'm a labelled node!"
       label: anecho
-    - type: EchoNode
+    - type: Echo
       log: "I'm the last node in the graph!"
   other:
-    - type: EchoNode
+    - type: Echo
       log: "A short detour to another graph"
       goTo: start.anecho
-    - type: EchoNode
+    - type: Echo
       log: "I'm not reachable :("
 ```
 
@@ -124,26 +129,26 @@ Flow maps are used to carry data around and for dynamic node configuration depen
 name: echotest
 graphs:
   start:
-    - type: PipeNode
+    - type: Pipe
       pipeTargets: [ok, ok2]    
     # continue with the pipe result
-    - type: EchoNode
+    - type: Echo
       log: "My flow map contains both ok and ok2!"
 
 
   ok:
-    - type: EchoNode
+    - type: Echo
       put: ok # fills key ok in the accepting flow map
       value: hello
 
   ok2:
-    - type: EchoNode
+    - type: Echo
       put: ok2 # fills key ok2 in the accepting flow map
       value: hello
 
 ``` 
 
-Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode) and [PipeNode](https://scraper.server1.link/?q=docs#PipeNode).
+Nodes used: [Echo](https://scraper.server1.link/?q=docs#Echo) and [Pipe](https://scraper.server1.link/?q=docs#Pipe).
 
 This example has no observable behavior.
 To inspect and use the contents of the flow map, templates can be used.
@@ -168,9 +173,9 @@ A templating engine is embedded into Strings and follows a [simple grammar](http
 name: echoinspect
 graphs:
   start:
-    - type: PipeNode
+    - type: Pipe
       pipeTargets: [ok, ok2]    
-    - type: EchoNode
+    - type: Echo
       log: # print out a map
         info: "My input contains a list at oklist and a map at okmap"
         # {oklist} resolves to the list, {_}[0] inspects the content
@@ -179,47 +184,47 @@ graphs:
         msg3: "Is {{okmap}@age} years old"
 
   # use JSON embedding to save a bit of space
-  ok: [ {type: EchoNode, put: oklist, value: [hello, world] } ]
+  ok: [ {type: Echo, put: oklist, value: [hello, world] } ]
   # age: 25 does not work, as it is an integer and not a String
   # using 25 causes the typechecker to throw an error, prohibiting the execution of the workflow
-  ok2: [ {type: EchoNode, put: okmap, value: {name: smith, age: "25"} } ]
+  ok2: [ {type: Echo, put: okmap, value: {name: smith, age: "25"} } ]
 ``` 
 
 For the `log` configuration of [`Node`](https://scraper.server1.link/?q=docs#Node) we use the fact that it has the type `T<?>` (which is the same as `T<Object>` in Scraper). 
 This means String templates can be inside lists and maps, too. 
-Every nested template is evaluted. 
-In contrast, `put` of [`EchoNode`](https://scraper.server1.link/?q=docs#EchoNode) has the type `T<A>`, so only homogeneous lists and maps are allowed by the type checker.
-If you need to build complex JSON objects, [`JsonObjectNode`](https://scraper.server1.link/?q=docs#JsonObjectNode) can be used.
+Every nested template is evaluated. 
+In contrast, `put` of [`Echo`](https://scraper.server1.link/?q=docs#Echo) has the type `T<A>`, so only homogeneous lists and maps are allowed by the type checker.
+If you need to build complex JSON objects, [`JsonObject`](https://scraper.server1.link/?q=docs#JsonObject) can be used.
 It has the same API but the type is `T<Object>`, therefore the resulting output has less type information and is more dangerous to use.
 
-Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `JsonObjectNode` can be used for this purpose:
+Assume that in the taskflow before you gathered an `id`, a list of String comments at `comments` and a String title at `title`. To save a JSON document to disk, you first have to build it, `JsonObject` can be used for this purpose:
 
 ```
 name: staticoutput
 graphs:
   start:
-    # replace these EchoNodes with another taskflow that gathers information
-    - {type: EchoNode, put: id, value: 1}
-    - {type: EchoNode, put: title, value: "hello world"}
-    - {type: EchoNode, put: comments, value: ["lorem", "ipsum"]}
+    # replace these Echos with another taskflow that gathers information
+    - {type: Echo, put: id, value: 1}
+    - {type: Echo, put: title, value: "hello world"}
+    - {type: Echo, put: comments, value: ["lorem", "ipsum"]}
 
-    - type: JsonObjectNode # Using EchoNode results in a type error!
+    - type: JsonObject # Using Echo results in a type error!
       put: jsondoc
       value:
         id: "{id}"
         title: "{title}"
         comments: "{comments}" # a list!
         new: true # some static information
-    - type: ObjectToJsonStringNode
+    - type: ObjectToJsonString
       object: "{jsondoc}"
       #result: "result"
-    - type: WriteLineToFileNode
+    - type: WriteLineToFile
       output: "out.json"
       line: "{result}"
       overwrite: true
 ```
 
-Nodes used: [EchoNode](https://scraper.server1.link/?q=docs#EchoNode), [JsonObjectNode](https://scraper.server1.link/?q=docs#JsonObjectNode),[ObjectToJsonStringNode](https://scraper.server1.link/?q=docs#ObjectToJsonStringNode), [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode)
+Nodes used: [Echo](https://scraper.server1.link/?q=docs#Echo), [JsonObject](https://scraper.server1.link/?q=docs#JsonObject),[ObjectToJsonString](https://scraper.server1.link/?q=docs#ObjectToJsonString), [WriteLineToFile](https://scraper.server1.link/?q=docs#WriteLineToFile)
 
 
 ***
@@ -244,22 +249,24 @@ Relative address schemas are allowed.
 name: myflow
 graphs:
   start:
-    - type: PipeNode
+    - type: Pipe
       pipeTargets: ["localnode", "localgraph", "graph.nodeingraph", "myflow.graph.0"]
-    - { type: EchoNode, log: "Finished!", forward: false }
-    - { type: EchoNode, log: "I'm addressed directly", label: localnode }
+    - { type: Echo, log: "Finished!", forward: false }
+    - { type: Echo, log: "I'm addressed directly", label: localnode }
 
   localgraph:
-    - { type: EchoNode, log: "localgraph!" }
+    - { type: Echo, log: "localgraph!" }
 
   graph:
-    - { type: EchoNode, log: "first node in graph!" }
-    - { type: EchoNode, log: "I'm accessed twice!", label: nodeingraph }
+    - { type: Echo, log: "first node in graph!" }
+    - { type: Echo, log: "I'm accessed twice!", label: nodeingraph }
 ```
 
 Addressing nodes inside graphs could make the resulting control flow less understandable:
 
-![out](https://user-images.githubusercontent.com/38429047/82028740-4f6c9b80-9696-11ea-898d-245bd66972bd.png)
+![cfg](https://user-images.githubusercontent.com/38429047/106471751-e0400d00-6499-11eb-8a37-31a8791848c8.png)
+
+
 
 ***
 
@@ -280,20 +287,20 @@ imports:
   import.yf:
 graphs:
   start:
-    - { type: EchoNode, log: hello, goTo: importedflow.gohere }
+    - { type: Echo, log: hello, goTo: importedflow.gohere }
 ```
 `import.yf`:
 ```
 name: importedflow
 graphs:
   gohere:
-    - { type: EchoNode, log: "I'm here now" }
+    - { type: Echo, log: "I'm here now" }
 ```
 
 When using more than one specification, the main specification has to be supplied as a command line argument,
 e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 
-![out](https://user-images.githubusercontent.com/38429047/82302570-1136eb00-99ba-11ea-8d28-1292b4679adc.png)
+![cfg](https://user-images.githubusercontent.com/38429047/106472053-3319c480-649a-11eb-885b-d9f27869cfc7.png)
 
 
 
@@ -311,20 +318,20 @@ imports:
   child.yf:
 graphs:
   start:
-    - { type: EchoNode, log: "Starting taskflow"}
-    - { type: PipeNode, pipeTargets: [arg1, root.arg2.0] }
-    - { type: EchoNode, log: "Finished: {arg1} {arg2}!"}
+    - { type: Echo, log: "Starting taskflow"}
+    - { type: Pipe, pipeTargets: [arg1, root.arg2.0] }
+    - { type: Echo, log: "Finished: {arg1} {arg2}!"}
 
   arg1:
-    - { type: EchoNode, put: elements, value: ["1","2","4","5","6"] }
-    - { type: MapNode, list: "{elements}", mapTarget: child.api, putElement: a }
-    - { type: EchoNode, put: arg1, value: hello}
+    - { type: Echo, put: elements1, value: ["1","2","4","5","6"] }
+    - { type: Map, list: "{elements1}", mapTarget: child.api, putElement: a }
+    - { type: Echo, put: arg1, value: hello}
 
   arg2:
-    - { type: EchoNode }
-    - { type: EchoNode, put: elements, value: ["wo", "rl", "d"] }
-    - { type: MapNode, list: "{elements}", mapTarget: child.api, putElement: a }
-    - { type: EchoNode, put: arg2, value: "{{elements}}[0]" }
+    - { type: Echo }
+    - { type: Echo, put: elements2, value: ["wo", "rl", "d"] }
+    - { type: Map, list: "{elements2}", mapTarget: child.api, putElement: a }
+    - { type: Echo, put: arg2, value: "{{elements2}}[0]" }
 ```
 
 
@@ -334,13 +341,14 @@ name: child
 graphs:
   # API
   # a :: String
+  # static checks ensure that this specification is only executed if the importers provide a String at location `a`
   api:
-    - { type: EchoNode, log: "Got input {a}"}
+    - { type: Echo, log: "Got input {a}"}
 ```
 
 Executing `cfg` will yield (e.g.  `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest root.yf cfg exit`)
 
-![out](https://user-images.githubusercontent.com/38429047/82330297-f167ed00-99e2-11ea-8154-2949b588f95c.png)
+![cfg](https://user-images.githubusercontent.com/38429047/106472630-c3f0a000-649a-11eb-8ee3-30287e2b7b1b.png)
 
 Currently, crossed arrows are depicted as `red` arrows in the flow graph generator.
 
@@ -356,17 +364,17 @@ Regex have to be surrounded by `//`.
 ```
 name: myflow
 globalNodeConfigurations:
-  EchoNode:
+  Echo:
     log: "Global logging"
-  "/Pipe.*/":
+  "/Pip.*/":
     log: "My target is tar"
     pipeTargets: [tar]
 graphs:
   start:
-    - { type: EchoNode, log: "hello"}
-    - { type: PipeNode }
+    - { type: Echo, log: "hello"}
+    - { type: Pipe }
   tar:
-    - { type: EchoNode }
+    - { type: Echo }
 ```
 
 
