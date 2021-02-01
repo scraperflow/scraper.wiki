@@ -281,7 +281,7 @@ The design of importing taskflows is under discussion and feedback is welcome.
 Currently, `imports` is a map where the key specifies the path of the taskflow to import and the value is unused.
 
 `myflow.yf`:
-```
+```yml
 name: myflow
 imports:
   import.yf:
@@ -290,7 +290,7 @@ graphs:
     - { type: Echo, log: hello, goTo: importedflow.gohere }
 ```
 `import.yf`:
-```
+```yml
 name: importedflow
 graphs:
   gohere:
@@ -312,7 +312,7 @@ e.g. `docker run -v "$PWD":/rt/ --rm albsch/scraper:latest myflow.yf`.
 The core framework is able to generate flow graphs to visualize the specification via the nodes and arrows model.
 
 `root.yf`:
-```
+```yml
 name: root
 imports:
   child.yf:
@@ -336,7 +336,7 @@ graphs:
 
 
 `child.yf`:
-```
+```yml
 name: child
 graphs:
   # API
@@ -361,7 +361,7 @@ Currently, crossed arrows are depicted as `red` arrows in the flow graph generat
 Global node configurations can be specified by node type or regex match on node types.
 Regex have to be surrounded by `//`.
 
-```
+```yml
 name: myflow
 globalNodeConfigurations:
   Echo:
