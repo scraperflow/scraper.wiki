@@ -13,15 +13,15 @@ Extract stars from raw HTML data periodically.
 name: ghstars
 graphs:
   start:
-    - { type: HttpRequestNode, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000, put: response }
+    - { type: HttpRequest, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000, put: response }
     - type: RegexNode 
       regex: "\\<a.*?stargazers.*?\\>\\s.*?(\\d)+" 
       content: "{response}"
       groups: { stars: 1 }
       output: output
-    - { type: EchoNode, log: "Got {{{output}}[0]@stars} stars", goTo: start }
+    - { type: Echo, log: "Got {{{output}}[0]@stars} stars", goTo: start }
 ```
-Used nodes: [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode), [RegexNode](https://scraper.server1.link/?q=docs#RegexNode), [EchoNode](https://scraper.server1.link/?q=docs#EchoNode)
+Used nodes: [HttpRequest](https://scraper.server1.link/?q=docs#HttpRequest), [RegexNode](https://scraper.server1.link/?q=docs#Regex), [EchoNode](https://scraper.server1.link/?q=docs#Echo)
 
 Save this content into `ghstars.yf` file and execute scraper in a directory only containing `ghstars.yf`:
 
@@ -32,6 +32,6 @@ or use the supplied run script with the modular jar release.
 This job will crash once the API of Github changes. Furthermore, it crashes on unexpected environment effects (e.g. internet outage)
 
 Possible improvements:
-* Use [WriteLineToFileNode](https://scraper.server1.link/?q=docs#WriteLineToFileNode) to archive data persistently
-* Use another [HttpRequestNode](https://scraper.server1.link/?q=docs#HttpRequestNode) to generate a call to another micro service
-* Use [PeriodicNode](https://scraper.server1.link/?q=docs#PeriodicNode) which uses `dispatched` arrows to not crash on non-API errors
+* Use [WriteLineToFile](https://scraper.server1.link/?q=docs#WriteLineToFile) to archive data persistently
+* Use another [HttpRequest](https://scraper.server1.link/?q=docs#HttpRequest) to generate a call to another micro service
+* Use [Periodic](https://scraper.server1.link/?q=docs#Periodic) which uses `dispatched` arrows to not crash on non-API errors
