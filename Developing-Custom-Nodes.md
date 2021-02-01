@@ -1,0 +1,1 @@
+A sample project for a quickstart to develop your own nodes can be found [here](https://github.com/scraperflow/scraper-node-template).
