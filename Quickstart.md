@@ -14,7 +14,7 @@ name: ghstars
 graphs:
   start:
     - { type: HttpRequest, url: "https://github.com/scraperflow/scraper", holdOnReservation: 5000, put: response }
-    - type: RegexNode 
+    - type: Regex
       regex: "\\<a.*?stargazers.*?\\>\\s.*?(\\d)+" 
       content: "{response}"
       groups: { stars: 1 }
